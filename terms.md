@@ -1,10 +1,10 @@
 # ViewPin 이용약관
 
-시행일: 2026년 11월 18일
+시행일: 2026년 12월 8일
 
 ## 제1조 (목적)
 
-이 약관은 백종성(이하 "회사")이 제공하는 ViewPin(이하 "서비스") 이용과 관련하여 회사와 이용자 간의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.  
+이 약관은 $kBizNameKo(대표 $kBizOwnerKo, 이하 "회사")가 제공하는 ViewPin(이하 "서비스") 이용과 관련하여 회사와 이용자 간의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.  
 
 ## 제2조 (용어의 정의)
 
@@ -111,6 +111,7 @@
 
 ## 부칙
 
-이 약관은 2026년 11월 18일부터 시행합니다.  
+이 약관은 2026년 12월 8일부터 시행합니다. (2026년 12월 8일 개정: 사업자 등록에 따라 회사 표기와 사업자 정보만 바뀌었으며, 이용 조건은 2026년 11월 18일 시행본과 같습니다.)  
 
-백종성 | https://baek-js3000.github.io/viewpin-policy/ | viewpin.support@gmail.com
+$kBizNameKo | 대표 $kBizOwnerKo | 사업자등록번호 $kBizRegNo | $kBizAddressKo  
+https://baek-js3000.github.io/viewpin-policy/ | viewpin.support@gmail.com
