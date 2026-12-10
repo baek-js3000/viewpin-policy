@@ -1,0 +1,7 @@
+# ViewPin 웹사이트 (GitHub Pages). 약관 · 처리방침 md 는 아래 레이아웃으로 사이트 모양에 맞춰 보임
+title: ViewPin
+lang: ko
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+exclude: [README.md]

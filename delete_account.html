@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko" data-base="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViewPin 계정 삭제 (회원 탈퇴) · Delete account</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div id="vp-header"></div>
+<main class="doc"><div class="glow"></div><div class="wrap">
+  <h1 data-i18n="d_title"></h1>
+  <p data-i18n="d_intro"></p>
+
+  <div class="panel" id="step-login">
+    <h4 style="margin:0 0 6px;font-size:19px" data-i18n="d_login_t"></h4>
+    <p class="small" style="margin:0" data-i18n="d_login_p"></p>
+    <div class="row">
+      <button class="btn" data-provider="google">Google</button>
+      <button class="btn" data-provider="apple">Apple</button>
+      <button class="btn" data-provider="naver">NAVER</button>
+      <button class="btn" id="show-email" data-i18n="d_email_btn"></button>
+    </div>
+    <form id="email-form" hidden style="margin-top:16px;display:grid;gap:10px;max-width:420px">
+      <input type="email" id="em" autocomplete="email" required data-ph="d_email">
+      <input type="password" id="pw" autocomplete="current-password" required data-ph="d_pw">
+      <button class="btn" type="submit" data-i18n="d_email_login"></button>
+    </form>
+  </div>
+
+  <div class="panel" id="step-confirm" hidden>
+    <h4 style="margin:0 0 6px;font-size:19px" data-i18n="d_confirm_t"></h4>
+    <p style="margin:0"><span data-i18n="d_signed_as"></span> <b id="who"></b></p>
+    <label class="check"><input type="checkbox" id="agree"><span data-i18n="d_agree"></span></label>
+    <div class="row">
+      <button class="btn main" id="do-delete" disabled data-i18n="d_delete"></button>
+      <button class="btn" id="cancel" data-i18n="d_cancel"></button>
+    </div>
+  </div>
+
+  <div class="panel" id="step-done" hidden>
+    <h4 style="margin:0 0 6px;font-size:19px" data-i18n="d_done_t"></h4>
+    <p style="margin:0" data-i18n="d_done_p"></p>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <h2 data-i18n="d_app_t"></h2>
+  <p data-i18n="d_app_p"></p>
+  <h2 data-i18n="d_deleted_t"></h2>
+  <ul><li data-i18n="d_del1"></li><li data-i18n="d_del2"></li><li data-i18n="d_del3"></li><li data-i18n="d_del4"></li><li data-i18n="d_del5"></li><li data-i18n="d_del6"></li></ul>
+  <h2 data-i18n="d_kept_t"></h2>
+  <ul><li data-i18n="d_kept1"></li><li data-i18n="d_kept2"></li><li data-i18n="d_kept3"></li></ul>
+  <h2 data-i18n="d_mail_t"></h2>
+  <p data-i18n="d_mail_p"></p>
+</div></main>
+<div id="vp-footer"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Object.assign(T, {
+    d_title: ['ViewPin 계정 삭제 (회원 탈퇴)', 'Delete your ViewPin account'],
+    d_intro: ['앱이 없어도 이 페이지에서 바로 탈퇴할 수 있습니다. 가입할 때 쓴 방법으로 로그인한 뒤 삭제를 확인하십시오.', 'You can delete your account here without the app. Sign in with the method you used to sign up, then confirm.'],
+    d_login_t: ['1. 가입한 방법으로 로그인', '1. Sign in the way you signed up'],
+    d_login_p: ['로그인은 본인 확인에만 쓰이며, 이 페이지에서는 새 계정을 만들지 않습니다.', 'Sign-in is only used to confirm it is you. No new account is created here.'],
+    d_email_btn: ['이메일', 'Email'],
+    d_email: ['이메일', 'Email'],
+    d_pw: ['비밀번호', 'Password'],
+    d_email_login: ['로그인', 'Sign in'],
+    d_confirm_t: ['2. 삭제 확인', '2. Confirm deletion'],
+    d_signed_as: ['로그인한 계정:', 'Signed in as:'],
+    d_agree: ['아래 정보가 모두 즉시 삭제되며 되돌릴 수 없다는 것을 확인했습니다.', 'I understand that all the information below is deleted immediately and cannot be restored.'],
+    d_delete: ['계정 삭제', 'Delete account'],
+    d_cancel: ['다른 계정으로 로그인', 'Use another account'],
+    d_done_t: ['계정을 삭제했습니다', 'Your account has been deleted'],
+    d_done_p: ['그동안 ViewPin을 이용해 주셔서 감사합니다. 기기에 남은 출사 계획 · 방문 사진은 앱을 삭제하면 함께 지워집니다.', 'Thank you for using ViewPin. Plans and visit photos stored on your device are removed when you delete the app.'],
+    d_no_account: ['이 로그인 정보로 가입한 ViewPin 계정이 없습니다. 가입할 때 쓴 다른 방법으로 로그인해 주십시오.', 'There is no ViewPin account for this sign-in. Please sign in with the method you used to sign up.'],
+    d_err_login: ['로그인하지 못했습니다. 다시 시도해 주십시오.', 'Sign-in failed. Please try again.'],
+    d_err_pw: ['이메일 또는 비밀번호가 맞지 않습니다.', 'Wrong email or password.'],
+    d_err_delete: ['삭제하지 못했습니다. 잠시 뒤 다시 시도하거나 아래 이메일로 요청해 주십시오.', 'Deletion failed. Please try again later or request it by email below.'],
+    d_banned: ['이용이 제한된 계정입니다. 아래 이메일로 삭제를 요청해 주십시오.', 'This account is suspended. Please request deletion by email below.'],
+    d_working: ['처리하고 있습니다…', 'Working…'],
+    d_app_t: ['앱에서 삭제하기', 'Delete in the app'],
+    d_app_p: ['ViewPin 앱 > 메뉴 > 설정 > 계정 > 회원 탈퇴를 누르면 바로 삭제됩니다.', 'In the ViewPin app: Menu > Settings > Account > Delete account.'],
+    d_deleted_t: ['삭제되는 정보', 'What is deleted'],
+    d_del1: ['로그인 계정과 연결된 소셜 계정 정보', 'Your sign-in account and linked social accounts'],
+    d_del2: ['프로필(이름 · 프로필 사진)', 'Profile (name and photo)'],
+    d_del3: ['올린 게시물과 사진', 'Your posts and photos'],
+    d_del4: ['팔로우 · 좋아요 · 북마크 · 차단 · 신고 · 문의 기록', 'Follows, likes, bookmarks, blocks, reports and inquiries'],
+    d_del5: ['알림 설정과 푸시 알림용 기기 토큰', 'Notification settings and push tokens'],
+    d_del6: ['계정에 저장한 출사 계획과 방문 사진(켠 경우)', 'Plans and visit photos saved to your account (if turned on)'],
+    d_kept_t: ['따로 보관되는 정보', 'What is kept'],
+    d_kept1: ['서버 접속 기록: 서비스 제공업체의 로그 보존 기간(최대 7일) 뒤 자동 삭제', 'Server access logs: deleted automatically after the provider\'s retention period (up to 7 days)'],
+    d_kept2: ['법령 위반에 따른 수사 · 조사가 진행 중인 경우: 그 수사 · 조사가 끝날 때까지', 'If an investigation of a legal violation is in progress: until it ends'],
+    d_kept3: ['기기에만 저장된 출사 계획 · 방문 사진 · 앱 설정은 서버에 없으므로, 앱을 삭제하면 기기에서 함께 지워집니다.', 'Plans, visit photos and settings stored only on your device are not on our server and are removed when you delete the app.'],
+    d_mail_t: ['로그인할 수 없을 때', 'If you cannot sign in'],
+    d_mail_p: ['가입한 계정의 이메일 주소로 <a href="mailto:viewpin.support@gmail.com?subject=ViewPin%20account%20deletion">viewpin.support@gmail.com</a> 에 로그인 방법(구글 · 애플 · 네이버 · 이메일)과 함께 보내 주십시오. 받은 날로부터 10일 이내에 삭제하고 알려 드립니다.',
+      'Email <a href="mailto:viewpin.support@gmail.com?subject=ViewPin%20account%20deletion">viewpin.support@gmail.com</a> from the address of your account, with your sign-in method (Google, Apple, NAVER or email). We delete it within 10 days and let you know.'],
+  });
+  document.addEventListener('vp:lang', () => {
+    document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); });
+  });
+
+  const SB_URL = 'https://uglnrulhjplmkmemlriq.supabase.co';
+  const SB_KEY = 'sb_publishable_1LMLOWcbDSkI0TM-ffEt7Q_HrPqYLM0'; // 공개용 키
+  const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+  const $ = (id) => document.getElementById(id);
+  const pageUrl = location.origin + location.pathname;
+
+  function msg(key, kind = 'err') {
+    const m = $('msg');
+    if (!key) { m.className = 'msg'; m.textContent = ''; return; }
+    m.className = `msg ${kind} show`;
+    m.textContent = t(key);
+  }
+  function step(name) {
+    for (const s of ['login', 'confirm', 'done']) $(`step-${s}`).hidden = s !== name;
+  }
+  function cleanUrl() { history.replaceState(null, '', pageUrl); }
+
+  async function callDelete(session) {
+    const r = await fetch(`${SB_URL}/functions/v1/delete-account`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.access_token}`, apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    return r.ok;
+  }
+
+  // 로그인한 상태를 화면에 반영. 이 페이지의 로그인으로 방금 새로 생긴 계정(동의 기록 없음)은 가입이 아니므로 지우고 안내
+  async function showSession(session) {
+    if (!session) { step('login'); return; }
+    const u = session.user;
+    const fresh = Date.now() - new Date(u.created_at).getTime() < 10 * 60 * 1000;
+    if (fresh && !u.user_metadata?.terms_version) {
+      try { await callDelete(session); } catch (_) { /* 무시 */ }
+      await sb.auth.signOut({ scope: 'local' });
+      step('login');
+      msg('d_no_account');
+      return;
+    }
+    $('who').textContent = u.email || u.user_metadata?.email || u.id.slice(0, 8);
+    $('agree').checked = false;
+    $('do-delete').disabled = true;
+    step('confirm');
+  }
+
+  async function init() {
+    const q = new URLSearchParams(location.search);
+    // 네이버: naver-login 함수가 돌려보냄 (?token_hash&state 또는 ?naver_error)
+    if (q.get('state')?.startsWith('web-')) {
+      const expected = sessionStorage.getItem('vp_naver_state');
+      sessionStorage.removeItem('vp_naver_state');
+      const err = q.get('naver_error');
+      const hash = q.get('token_hash');
+      cleanUrl();
+      if (q.get('state') !== expected) { msg('d_err_login'); step('login'); return; }
+      if (err) { msg(err === 'no_account' ? 'd_no_account' : 'd_err_login'); step('login'); return; }
+      const { data, error } = await sb.auth.verifyOtp({ token_hash: hash, type: 'magiclink' });
+      if (error) { msg(/banned/i.test(error.message) ? 'd_banned' : 'd_err_login'); step('login'); return; }
+      return showSession(data.session);
+    }
+    if (q.get('error_description') || q.get('error')) {
+      const banned = /banned/i.test(q.get('error_description') || '');
+      cleanUrl(); msg(banned ? 'd_banned' : 'd_err_login'); step('login'); return;
+    }
+    // 구글 · 애플: supabase-js 가 ?code 를 세션으로 바꿈
+    const { data } = await sb.auth.getSession();
+    if (q.get('code')) cleanUrl();
+    showSession(data.session);
+  }
+
+  document.querySelectorAll('[data-provider]').forEach((b) => b.addEventListener('click', async () => {
+    msg(null);
+    const p = b.dataset.provider;
+    if (p === 'naver') {
+      const rnd = crypto.getRandomValues(new Uint8Array(18));
+      const state = 'web-' + btoa(String.fromCharCode(...rnd)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      sessionStorage.setItem('vp_naver_state', state);
+      location.href = `${SB_URL}/functions/v1/naver-login/start?state=${encodeURIComponent(state)}`;
+      return;
+    }
+    const { error } = await sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: pageUrl } });
+    if (error) msg('d_err_login');
+  }));
+  $('show-email').addEventListener('click', () => { $('email-form').hidden = !$('email-form').hidden; });
+  $('email-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg('d_working', 'info');
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    $('pw').value = '';
+    if (error) { msg(/banned/i.test(error.message) ? 'd_banned' : 'd_err_pw'); return; }
+    msg(null);
+    showSession(data.session);
+  });
+  $('agree').addEventListener('change', () => { $('do-delete').disabled = !$('agree').checked; });
+  $('cancel').addEventListener('click', async () => { await sb.auth.signOut({ scope: 'local' }); msg(null); step('login'); });
+  $('do-delete').addEventListener('click', async () => {
+    const btn = $('do-delete');
+    btn.disabled = true;
+    msg('d_working', 'info');
+    const { data } = await sb.auth.getSession();
+    if (!data.session) { msg('d_err_login'); step('login'); return; }
+    let ok = false;
+    try { ok = await callDelete(data.session); } catch (_) { ok = false; }
+    if (!ok) { msg('d_err_delete'); btn.disabled = false; return; }
+    await sb.auth.signOut({ scope: 'local' });
+    msg(null);
+    step('done');
+  });
+
+  init();
+});
+</script>
+</body>
+</html>
