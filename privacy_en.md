@@ -18,6 +18,7 @@ The Company processes only the minimum personal information needed for the purpo
 (6) Inquiries and complaints: checking and replying to user inquiries  
 (7) Saving shooting plans to the account (only if the user turns it on): keeping shooting plans and loading them on other devices  
 (8) Launch promotion: granting the launch promotion premium period and preventing the same person from receiving it again by deleting the account and signing up again  
+(9) Paid service (premium subscription): verifying payments, managing subscription status (renewals, cancellations, refunds), restoring purchases, and preventing the same subscription from being used by another account  
 
 ## 2. Personal information processed
 
@@ -36,6 +37,7 @@ A. Information processed without consent
 (7) Saving shooting plans to the account (only if a premium member turns it on in the settings): plan names and dates, pin locations, names, notes and dates, visit records (visit date, note, sunrise time and weather summary of that day), visit photos (stored after deleting embedded data such as GPS) and their shooting information, an identifier of the device that saved last  
 (8) Information generated automatically while using the Service: server access records such as IP address and access time  
 (9) Launch promotion: grant record (type and period), and one-way encrypted (hashed) values of the login email address and member ID numbers (Google, Apple, Naver) to prevent duplicate grants — these cannot be turned back into the original email or ID and are kept without being linked to the member account.  
+(10) Premium subscription (only if you pay): the app store (Apple App Store, Google Play) subscription transaction ID, subscription product (monthly, yearly), status, expiry time, auto-renewal status and environment (test or live). Information received from others: the above subscription information sent by the app store at purchase, renewal, cancellation or refund. Payment method information such as card numbers is handled by the app store and is not received by the Company.  
 
 B. Information processed with consent  
  · Notification permission: the device token for push notifications is stored only if notifications are allowed in the device settings.  
@@ -69,13 +71,14 @@ C. Information not collected
  · Usage statistics (Firebase Analytics): 2 months from collection  
  · Feature usage counts (daily totals that do not distinguish users or devices): 400 days  
  · Launch promotion grant records: until the account is deleted  
+ · Premium subscription information: until the account is deleted (kept after the subscription ends to allow restoring purchases and to prevent the same subscription from being used twice)  
  · Hashed values for preventing duplicate launch promotion grants: regardless of account deletion, until 30 days after the launch promotion sign-up period (3 months from the launch date) ends  
 (3) If an investigation for violation of law is in progress, the information is kept until the investigation ends.  
 
 ## 5. Destruction of personal information
 
 (1) The Company destroys personal information without delay when it is no longer needed, such as when the retention period ends or the purpose has been achieved.  
-(2) When an account is deleted, the user photos (including the profile photo), posts, shooting plans and visit photos saved to the account, the login account, and the follows, likes, bookmarks, blocks, reports, inquiries, notification settings and device tokens linked to it are deleted immediately (the hashed values for preventing duplicate launch promotion grants are kept for the period in section 4). When a post is deleted, its photos and the small list photos are deleted as well.  
+(2) When an account is deleted, the user photos (including the profile photo), posts, shooting plans and visit photos saved to the account, the login account, and the follows, likes, bookmarks, blocks, reports, inquiries, notification settings, device tokens and subscription information linked to it are deleted immediately (the hashed values for preventing duplicate launch promotion grants are kept for the period in section 4). When a post is deleted, its photos and the small list photos are deleted as well.  
 (3) Method: information stored as electronic files is deleted so that it cannot be restored. No personal information is processed on paper.  
 (4) Information stored on the device (shooting plans, visit photos, app settings) is removed from the device when the app is deleted (server copies saved to the account follow the retention periods above).  
 (5) No personal information is kept under other laws.  
@@ -125,6 +128,7 @@ To provide map, search and weather features, the following information is sent t
  · Place and address search in Korea (Kakao Local, Naver Cloud): search words — sent through the Service server, and the results are not stored.  
  · Address display (Naver Cloud): shooting location coordinates of posts — the results are used only for display and are not stored.  
  · Place search and address lookup outside Korea (Geoapify, Germany): search words, coordinates of the map center, shooting location coordinates of posts outside Korea — sent through the Service server.  
+ · Subscription payments (Apple App Store, Google Play): payment is processed by the app store itself; an identifier of your Company account (to confirm the buyer) is passed to the app store with the purchase. The Company receives only the subscription transaction ID and status from the app store.  
  · Weather, tides and time zones (Open-Meteo, Switzerland): coordinates of the place whose weather is shown (shooting plan pins are rounded to about 10 km — for pins with the premium "Shooting condition alerts" turned on, the device also fetches the forecast for the same coordinates a few times a day while the app is not in use; pin locations are not sent to the Company server), device IP address  
 
 ## 10. Automatic collection tools
@@ -181,7 +185,7 @@ This section applies additionally to users in the European Union (EU), the Europ
 (1) Controller: Baek Jongsung Studio, Owner BAEK JONGSUNG, 3F 301, 1119 Hanbat-daero, Daedeok-gu, Daejeon, 34394, Republic of Korea, contact viewpin.support@gmail.com  
 
 (2) Legal bases for processing (Article 6(1) GDPR)  
- · Performance of a contract (point b): sign-up and login, profile, publishing posts, follows, likes and bookmarks, in-app notifications, replies to inquiries, saving shooting plans to the account, granting the launch promotion  
+ · Performance of a contract (point b): sign-up and login, profile, publishing posts, follows, likes and bookmarks, in-app notifications, replies to inquiries, saving shooting plans to the account, granting the launch promotion, providing the premium subscription (verifying payments, managing subscription status)  
  · Consent (point a): push notifications (you choose the types and allow notifications on the device), location permission (used only on the device), and usage statistics for improving the Service (Firebase Analytics, feature usage counts). You are asked about each one by one when first setting up the app, and only what you agree to is turned on. You can withdraw consent at any time in the app settings or the phone settings; this does not affect processing before the withdrawal.  
  · Legitimate interests (point f): security and prevention of misuse of the Service (server access records, hashed values for preventing duplicate launch promotion grants), and enforcing the operating policy such as handling reports, hiding posts and restricting accounts. You may object to this processing.  
  · Legal obligation (point c): for example, cooperating with investigations under applicable law  
@@ -207,4 +211,4 @@ What you can do directly in the app is listed in "13. Rights of data subjects an
 
 (1) This privacy policy applies from December 10, 2026.  
 (2) If it changes, the changes and the effective date will be announced in the app, and previous versions can be checked in this section.  
-(3) Change history: December 10, 2026 — added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective November 30, 2026.
+(3) Change history: December 10, 2026 — added the premium subscription (app store payments): subscription information (transaction ID, product, status, expiry) with its purpose and retention period; added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective November 30, 2026.
