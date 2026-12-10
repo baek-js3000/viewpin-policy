@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /delete_account
+Sitemap: https://baek-js3000.github.io/viewpin-policy/sitemap.xml
