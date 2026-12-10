@@ -243,7 +243,12 @@ function regionCodes() {
   for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
     const c = String.fromCharCode(a, b);
     if (skip.has(c)) continue;
-    try { if (dn.of(c)) out.push(c); } catch (_) { /* 없는 코드 */ }
+    try {
+      // 별칭 코드(UK → GB 등)는 표준 코드와 겹치므로 뺌
+      if (new Intl.Locale(`und-${c}`).region !== c) continue;
+      if (Intl.getCanonicalLocales(`und-${c}`)[0] !== `und-${c}`) continue;
+      if (dn.of(c)) out.push(c);
+    } catch (_) { /* 없는 코드 */ }
   }
   return out;
 }
