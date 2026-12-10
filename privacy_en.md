@@ -40,6 +40,8 @@ A. Information processed without consent
 B. Information processed with consent  
  · Notification permission: the device token for push notifications is stored only if notifications are allowed in the device settings.  
  · Location permission: used only on the device as described in "3. Location information" and not collected on the server.  
+ · Usage statistics: the usage statistics in "10. Automatic collection tools" are sent only if you agreed when first setting up the app.  
+When you first set up the app after signing up, you are asked about each of these three one by one (for notifications you choose the types yourself), and only what you agree to is turned on.  
 
 C. Information not collected  
  · Resident registration numbers and other unique identifiers, sensitive information, and advertising IDs are not collected.  
@@ -129,7 +131,7 @@ To provide map, search and weather features, the following information is sent t
 
 (1) The Company does not use web cookies.  
 (2) The Company uses Firebase Analytics (Google) to collect app usage records automatically for usage statistics. The items and period are the same as in "8. Transfers outside Korea" (2). They are not used to identify individuals or for targeted advertising, and advertising IDs are not collected. To improve the Service, the Company also collects the number of times each feature is used (feature name and daily count, number of selections per preferred category) on its server, without storing anything that distinguishes people, such as user, device or IP address.  
-(3) How to refuse: turn off Settings > Send usage statistics. Both kinds of collection stop.  
+(3) Both kinds are collected only if you agreed to send usage statistics when first setting up the app. How to refuse: do not agree, or later turn off Settings > Send usage statistics. Both kinds of collection stop.  
 
 ## 11. Security measures
 
@@ -180,8 +182,8 @@ This section applies additionally to users in the European Union (EU), the Europ
 
 (2) Legal bases for processing (Article 6(1) GDPR)  
  · Performance of a contract (point b): sign-up and login, profile, publishing posts, follows, likes and bookmarks, in-app notifications, replies to inquiries, saving shooting plans to the account, granting the launch promotion  
- · Consent (point a): push notifications (notification permission of the device), location permission (used only on the device). You can withdraw consent at any time in the app settings or the phone settings; this does not affect processing before the withdrawal.  
- · Legitimate interests (point f): security and prevention of misuse of the Service (server access records, hashed values for preventing duplicate launch promotion grants), enforcing the operating policy such as handling reports, hiding posts and restricting accounts, and usage statistics for improving the Service (Firebase Analytics, feature usage counts). You may object to this processing; usage statistics stop immediately when you turn off Settings > Send usage statistics.  
+ · Consent (point a): push notifications (you choose the types and allow notifications on the device), location permission (used only on the device), and usage statistics for improving the Service (Firebase Analytics, feature usage counts). You are asked about each one by one when first setting up the app, and only what you agree to is turned on. You can withdraw consent at any time in the app settings or the phone settings; this does not affect processing before the withdrawal.  
+ · Legitimate interests (point f): security and prevention of misuse of the Service (server access records, hashed values for preventing duplicate launch promotion grants), and enforcing the operating policy such as handling reports, hiding posts and restricting accounts. You may object to this processing.  
  · Legal obligation (point c): for example, cooperating with investigations under applicable law  
 If you do not provide the information needed for sign-up and use of the Service (such as login information), you cannot use the member services.  
 
@@ -205,4 +207,4 @@ What you can do directly in the app is listed in "13. Rights of data subjects an
 
 (1) This privacy policy applies from December 10, 2026.  
 (2) If it changes, the changes and the effective date will be announced in the app, and previous versions can be checked in this section.  
-(3) Change history: December 10, 2026 — added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children) for the launch in Europe, and published this English version (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective November 30, 2026.
+(3) Change history: December 10, 2026 — added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective November 30, 2026.
