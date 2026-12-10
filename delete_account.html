@@ -6,9 +6,9 @@
 <title>ViewPin 계정 삭제 (회원 탈퇴) · Delete account</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
 <div id="vp-header"></div>
@@ -40,6 +40,16 @@
       <button class="btn main" id="do-delete" disabled data-i18n="d_delete"></button>
       <button class="btn" id="cancel" data-i18n="d_cancel"></button>
     </div>
+  </div>
+
+  <div class="panel" id="step-none" hidden>
+    <h4 style="margin:0 0 6px;font-size:19px" data-i18n="d_none_t"></h4>
+    <p style="margin:0" data-i18n="d_no_account"></p>
+    <div class="row"><button class="btn" id="retry" data-i18n="d_retry"></button></div>
+  </div>
+
+  <div class="panel" id="step-wait" hidden>
+    <p style="margin:0" data-i18n="d_checking"></p>
   </div>
 
   <div class="panel" id="step-done" hidden>
@@ -81,6 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
     d_cancel: ['다른 계정으로 로그인', 'Use another account'],
     d_done_t: ['계정을 삭제했습니다', 'Your account has been deleted'],
     d_done_p: ['그동안 ViewPin을 이용해 주셔서 감사합니다. 기기에 남은 출사 계획 · 방문 사진은 앱을 삭제하면 함께 지워집니다.', 'Thank you for using ViewPin. Plans and visit photos stored on your device are removed when you delete the app.'],
+    d_none_t: ['가입한 계정이 없습니다', 'No account found'],
+    d_retry: ['다른 방법으로 로그인', 'Sign in another way'],
+    d_checking: ['계정을 확인하고 있습니다…', 'Checking your account…'],
     d_no_account: ['이 로그인 정보로 가입한 ViewPin 계정이 없습니다. 가입할 때 쓴 다른 방법으로 로그인해 주십시오.', 'There is no ViewPin account for this sign-in. Please sign in with the method you used to sign up.'],
     d_err_login: ['로그인하지 못했습니다. 다시 시도해 주십시오.', 'Sign-in failed. Please try again.'],
     d_err_pw: ['이메일 또는 비밀번호가 맞지 않습니다.', 'Wrong email or password.'],
@@ -121,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     m.textContent = t(key);
   }
   function step(name) {
-    for (const s of ['login', 'confirm', 'done']) $(`step-${s}`).hidden = s !== name;
+    for (const s of ['login', 'confirm', 'done', 'none', 'wait']) $(`step-${s}`).hidden = s !== name;
   }
   function cleanUrl() { history.replaceState(null, '', pageUrl); }
 
@@ -142,8 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fresh && !u.user_metadata?.terms_version) {
       try { await callDelete(session); } catch (_) { /* 무시 */ }
       await sb.auth.signOut({ scope: 'local' });
-      step('login');
-      msg('d_no_account');
+      msg(null);
+      step('none');
       return;
     }
     $('who').textContent = u.email || u.user_metadata?.email || u.id.slice(0, 8);
@@ -154,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function init() {
     const q = new URLSearchParams(location.search);
+    if (q.get('code') || q.get('token_hash')) step('wait');
     // 네이버: naver-login 함수가 돌려보냄 (?token_hash&state 또는 ?naver_error)
     if (q.get('state')?.startsWith('web-')) {
       const expected = sessionStorage.getItem('vp_naver_state');
@@ -162,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const hash = q.get('token_hash');
       cleanUrl();
       if (q.get('state') !== expected) { msg('d_err_login'); step('login'); return; }
-      if (err) { msg(err === 'no_account' ? 'd_no_account' : 'd_err_login'); step('login'); return; }
+      if (err === 'no_account') { msg(null); step('none'); return; }
+      if (err) { msg('d_err_login'); step('login'); return; }
       const { data, error } = await sb.auth.verifyOtp({ token_hash: hash, type: 'magiclink' });
       if (error) { msg(/banned/i.test(error.message) ? 'd_banned' : 'd_err_login'); step('login'); return; }
       return showSession(data.session);
@@ -199,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     msg(null);
     showSession(data.session);
   });
+  $('retry').addEventListener('click', () => { msg(null); step('login'); });
   $('agree').addEventListener('change', () => { $('do-delete').disabled = !$('agree').checked; });
   $('cancel').addEventListener('click', async () => { await sb.auth.signOut({ scope: 'local' }); msg(null); step('login'); });
   $('do-delete').addEventListener('click', async () => {
@@ -211,8 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { ok = await callDelete(data.session); } catch (_) { ok = false; }
     if (!ok) { msg('d_err_delete'); btn.disabled = false; return; }
     await sb.auth.signOut({ scope: 'local' });
-    msg(null);
-    step('done');
+    location.replace('./?deleted=1'); // 첫 화면에서 '탈퇴했습니다' 안내 (2026-12-10 사용자 요청)
   });
 
   init();

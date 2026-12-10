@@ -132,6 +132,9 @@ const T = {
 
   close_title: ['다음 출사,<br><span class="hl">ViewPin으로 준비하세요.</span>', 'Plan your next shoot<br><span class="hl">with ViewPin.</span>', '次の撮影は<br><span class="hl">ViewPinで準備しよう。</span>', '下一次外拍<br><span class="hl">就用 ViewPin 準備。</span>'],
 
+  deleted_t: ['계정을 삭제했습니다', 'Your account has been deleted', 'アカウントを削除しました', '帳號已刪除'],
+  deleted_p: ['그동안 ViewPin을 이용해 주셔서 감사합니다.', 'Thank you for using ViewPin.', 'これまでViewPinをご利用いただきありがとうございました。', '感謝您一直以來使用 ViewPin。'],
+  close: ['닫기', 'Close', '閉じる', '關閉'],
   ft_biz: ['사업자 정보', 'Business information', '事業者情報', '商家資訊'],
   ft_name: ['상호', 'Company', '商号', '商號'],
   ft_owner: ['대표', 'Owner', '代表', '負責人'],
@@ -304,7 +307,22 @@ function setupStores() {
   document.addEventListener('vp:lang', draw);
 }
 
+// 웹 탈퇴를 마치고 첫 화면으로 왔을 때 안내 (?deleted=1)
+function setupDeletedNotice() {
+  if (new URLSearchParams(location.search).get('deleted') !== '1') return;
+  history.replaceState(null, '', location.pathname);
+  const box = document.createElement('div');
+  box.className = 'notice';
+  document.body.appendChild(box);
+  const draw = () => {
+    box.innerHTML = `<div><b>${t('deleted_t')}</b><p>${t('deleted_p')}</p></div><button aria-label="${t('close')}">✕</button>`;
+    box.querySelector('button').onclick = () => box.remove();
+  };
+  document.addEventListener('vp:lang', draw);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  setupDeletedNotice();
   renderHeader();
   renderFooter();
   setupCountryCheck();
