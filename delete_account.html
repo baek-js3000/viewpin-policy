@@ -6,9 +6,9 @@
 <title>ViewPin 계정 삭제 (회원 탈퇴) · Delete account</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <div id="vp-header"></div>
@@ -19,17 +19,17 @@
   <div class="panel" id="step-login">
     <h4 style="margin:0 0 6px;font-size:19px" data-i18n="d_login_t"></h4>
     <p class="small" style="margin:0" data-i18n="d_login_p"></p>
-    <div class="row">
-      <button class="btn" data-provider="google">Google</button>
-      <button class="btn" data-provider="apple">Apple</button>
-      <button class="btn" data-provider="naver">NAVER</button>
-      <button class="btn" id="show-email" data-i18n="d_email_btn"></button>
+    <div class="logins">
+      <button class="sso google" data-provider="google"><img src="images/login/ic_google.svg" alt=""><span data-i18n="d_google"></span></button>
+      <button class="sso apple" data-provider="apple"><img src="images/login/ic_apple.svg" alt=""><span data-i18n="d_apple"></span></button>
+      <button class="sso naver" data-provider="naver"><img src="images/login/ic_naver.svg" alt=""><span data-i18n="d_naver"></span></button>
+      <div class="or"><span data-i18n="d_or_email"></span></div>
+      <form id="email-form">
+        <input type="email" id="em" autocomplete="email" required data-ph="d_email">
+        <input type="password" id="pw" autocomplete="current-password" required data-ph="d_pw">
+        <button class="sso mail" type="submit" data-i18n="d_email_login"></button>
+      </form>
     </div>
-    <form id="email-form" hidden style="margin-top:16px;display:grid;gap:10px;max-width:420px">
-      <input type="email" id="em" autocomplete="email" required data-ph="d_email">
-      <input type="password" id="pw" autocomplete="current-password" required data-ph="d_pw">
-      <button class="btn" type="submit" data-i18n="d_email_login"></button>
-    </form>
   </div>
 
   <div class="panel" id="step-confirm" hidden>
@@ -67,10 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
     d_intro: ['앱이 없어도 이 페이지에서 바로 탈퇴할 수 있습니다. 가입할 때 쓴 방법으로 로그인한 뒤 삭제를 확인하십시오.', 'You can delete your account here without the app. Sign in with the method you used to sign up, then confirm.'],
     d_login_t: ['1. 가입한 방법으로 로그인', '1. Sign in the way you signed up'],
     d_login_p: ['로그인은 본인 확인에만 쓰이며, 이 페이지에서는 새 계정을 만들지 않습니다.', 'Sign-in is only used to confirm it is you. No new account is created here.'],
-    d_email_btn: ['이메일', 'Email'],
+    d_google: ['Google로 계속하기', 'Continue with Google'],
+    d_apple: ['Apple로 계속하기', 'Continue with Apple'],
+    d_naver: ['네이버로 계속하기', 'Continue with NAVER'],
+    d_or_email: ['또는 이메일로 로그인', 'or sign in with email'],
     d_email: ['이메일', 'Email'],
     d_pw: ['비밀번호', 'Password'],
-    d_email_login: ['로그인', 'Sign in'],
+    d_email_login: ['이메일로 로그인', 'Sign in with email'],
     d_confirm_t: ['2. 삭제 확인', '2. Confirm deletion'],
     d_signed_as: ['로그인한 계정:', 'Signed in as:'],
     d_agree: ['아래 정보가 모두 즉시 삭제되며 되돌릴 수 없다는 것을 확인했습니다.', 'I understand that all the information below is deleted immediately and cannot be restored.'],
@@ -187,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const { error } = await sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: pageUrl } });
     if (error) msg('d_err_login');
   }));
-  $('show-email').addEventListener('click', () => { $('email-form').hidden = !$('email-form').hidden; });
   $('email-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     msg('d_working', 'info');

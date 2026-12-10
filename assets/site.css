@@ -176,3 +176,17 @@ footer .copy { margin-top: 30px; }
 .contact-list span { display: block; color: var(--mute); font-size: 13px; }
 .hero { min-height: min(92vh, 860px); }
 select.lang { width: auto; padding: 7px 12px; font-size: 14px; }
+/* 웹 탈퇴 로그인 버튼 (앱 로그인 화면과 같은 브랜드 모양) */
+.logins { display: grid; gap: 10px; max-width: 400px; margin-top: 20px; }
+.logins form { display: grid; gap: 10px; }
+.sso { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 12px; border: 1px solid transparent;
+  font: 700 16px 'Noto Sans KR', sans-serif; cursor: pointer; width: 100%; }
+.sso img { width: 20px; height: 20px; }
+.sso.google { background: #fff; color: #1F1F1F; }
+.sso.apple { background: #000; color: #fff; border-color: #333; }
+.sso.naver { background: #03C75A; color: #fff; }
+.sso.naver img { width: 16px; height: 16px; }
+.sso.mail { background: var(--or); color: #fff; }
+.sso:hover { filter: brightness(1.06); }
+.logins .or { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: 13px; margin: 8px 0 2px; }
+.logins .or::before, .logins .or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
