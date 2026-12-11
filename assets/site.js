@@ -144,6 +144,7 @@ const T = {
   ft_terms: ['이용약관', 'Terms of Service', '利用規約', '服務條款'],
   ft_privacy: ['개인정보 처리방침', 'Privacy Policy (Korean)', 'プライバシーポリシー（韓国語）', '隱私權政策（韓文）'],
   ft_privacy_en: ['Privacy Policy (English)', 'Privacy Policy', 'Privacy Policy（英語）', 'Privacy Policy（英文）'],
+  ft_premium: ['프리미엄 이용 약관', 'Premium Terms (Korean)', 'プレミアム利用規約（韓国語）', '進階版使用條款（韓文）'],
   ft_guide: ['ViewPin 가이드', 'ViewPin Guide (Korean)', 'ViewPinガイド（韓国語）', 'ViewPin 指南（韓文）'],
   ft_service: ['서비스 소개서', 'Service overview (Korean)', 'サービス紹介（韓国語）', '服務介紹（韓文）'],
   ft_sources: ['데이터 출처', 'Data sources', 'データ出典', '資料來源'],
@@ -217,6 +218,7 @@ function renderFooter() {
         <li><a href="${base()}terms" data-i18n="ft_terms"></a></li>
         <li><a href="${base()}privacy" data-i18n="ft_privacy"></a></li>
         <li><a href="${base()}privacy_en" data-i18n="ft_privacy_en"></a></li>
+        <li><a href="${base()}premium_terms" data-i18n="ft_premium"></a></li>
         <li><a href="${base()}community_guidelines" data-i18n="ft_guide"></a></li>
         <li><a href="${base()}delete_account" data-i18n="ct_delete"></a></li>
         <li><a href="${base()}service.html" data-i18n="ft_service"></a></li>
