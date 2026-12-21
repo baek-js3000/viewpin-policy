@@ -1,6 +1,6 @@
 # ViewPin Privacy Policy
 
-Effective date: December 10, 2026
+Effective date: December 21, 2026
 
 This is an English translation of the Korean privacy policy. If the two versions differ, the Korean version prevails, unless the mandatory law of the country where you live requires otherwise.  
 
@@ -33,7 +33,7 @@ A. Information processed without consent
 (3) Posts: photos (stored after deleting embedded data such as the shooting location (GPS)), shooting location coordinates and parking locations chosen by the user on the map, post description, category and tags, shooting information (ISO, shutter speed, aperture, exposure compensation, shooting mode, shooting date, time of day), drone flight information, addresses of posts outside Korea, date and time of posting  
 (4) Interaction between users: lists of follows, likes, bookmarks and blocks, reported posts and report reasons, records of posts hidden or deleted by the operator (post description, type of action, reason, date and time), records of account restrictions for violating the operating policy (reason, period, date and time)  
 (5) Notifications: notification settings (on/off by type, preferred category, app language), list of notifications marked as read or removed, device token for push notifications and device type (Android/iOS)  
-(6) Inquiries (if sent from the app): inquiry content, reply email address, app version, operator reply  
+(6) Inquiries (if sent from the app): inquiry content, reply email address, app version, photos attached by the user (optional, up to 3 — stored with location and other shooting data removed), operator reply  
 (7) Saving shooting plans to the account (only if a premium member turns it on in the settings): plan names and dates, pin locations, names, notes and dates, visit records (visit date, note, sunrise time and weather summary of that day), visit photos (stored after deleting embedded data such as GPS) and their shooting information, an identifier of the device that saved last  
 (8) Information generated automatically while using the Service: server access records such as IP address and access time  
 (9) Launch promotion: grant record (type and period), and one-way encrypted (hashed) values of the login email address and member ID numbers (Google, Apple, Naver) to prevent duplicate grants — these cannot be turned back into the original email or ID and are kept without being linked to the member account.  
@@ -63,7 +63,7 @@ C. Information not collected
  · Member information, profile, posts, interaction records, notification settings: until the account is deleted. However, the Company may delete the account of a member who has not logged in for one year or more and has no paid subscription; in that case the posts and photos of that account are deleted as well.  
  · Report records: until the account is deleted or the reported post is deleted  
  · Notices about hidden or deleted posts: 90 days from the action or until the account is deleted  
- · Inquiries sent from the app: one year from receipt or until the account is deleted  
+ · Inquiries sent from the app (including attached photos): one year from receipt or until the account is deleted  
  · Shooting plans and visit photos saved to the account: until the user turns off "Save to account" and deletes the server copy, or deletes the account (also deleted when the account of a free member who has not logged in for one year or more is deleted)  
  · Account restriction records: until the account is deleted  
  · Device tokens for push notifications: until logout, account deletion, or the token is no longer valid  
@@ -209,6 +209,6 @@ What you can do directly in the app is listed in "13. Rights of data subjects an
 
 ## 17. Changes to this privacy policy
 
-(1) This privacy policy applies from December 10, 2026.  
+(1) This privacy policy applies from December 21, 2026.  
 (2) If it changes, the changes and the effective date will be announced in the app, and previous versions can be checked in this section.  
-(3) Change history: December 10, 2026 — added the premium subscription (app store payments): subscription information (transaction ID, product, status, expiry) with its purpose and retention period; added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective November 30, 2026.
+(3) Change history: December 21, 2026 — inquiries sent from the app can now include photos (optional, up to 3), added to the information collected (kept as long as the inquiry). December 10, 2026 — added the premium subscription (app store payments): subscription information (transaction ID, product, status, expiry) with its purpose and retention period; added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective December 10, 2026.
