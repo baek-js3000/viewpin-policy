@@ -1,6 +1,6 @@
 # ViewPin Privacy Policy
 
-Effective date: December 27, 2026
+Effective date: December 31, 2026
 
 This is an English translation of the Korean privacy policy. If the two versions differ, the Korean version prevails, unless the mandatory law of the country where you live requires otherwise.  
 
@@ -14,7 +14,7 @@ The Company processes only the minimum personal information needed for the purpo
 (2) Providing photo spot posts: posting and publishing photos, shooting locations and shooting information, region and category classification, search, and showing the author  
 (3) Interaction between users: follows, likes, bookmarks, handling reports and blocks, hiding or deleting posts that violate the operating policy, restricting accounts, and informing users of the reasons  
 (4) Notifications: in-app notifications and push notifications (likes, new followers, new posts by followed photographers and in preferred categories, service announcements)  
-(5) Service improvement: statistics on the use of each feature (in a form that does not identify individuals)  
+(5) Service improvement: statistics on the use of each feature (in a form that does not identify individuals), checking and correcting the accuracy of the shooting condition scores  
 (6) Inquiries and complaints: checking and replying to user inquiries  
 (7) Saving shooting plans to the account (only if the user turns it on): keeping shooting plans and loading them on other devices  
 (8) Launch promotion: granting the launch promotion premium period and preventing the same person from receiving it again by deleting the account and signing up again  
@@ -32,6 +32,7 @@ A. Information processed without consent
 (2) Profile: display name, profile photo (if registered)  
 (3) Posts: photos (stored after deleting embedded data such as the shooting location (GPS)), shooting location coordinates and parking locations chosen by the user on the map, post description, category and tags, shooting information (ISO, shutter speed, aperture, exposure compensation, shooting mode, shooting date, time of day), drone flight information, addresses of posts outside Korea, date and time of posting  
 (4) Interaction between users: lists of follows, likes, bookmarks and blocks, reported posts and report reasons, records of posts hidden or deleted by the operator (post description, type of action, reason, date and time), records of account restrictions for violating the operating policy (reason, period, date and time)  
+ · Score correction records (only if the user turns on "Help improve the scores"): the answer on how accurate the shooting condition score was and the score at that time, the weather values behind the score (rounded values such as clouds, humidity, visibility, wind and moonlight) and the score recalculated with the weather of that day, the type of shoot (sunrise, sunset, Milky Way, sea of clouds), the date of the shoot, and the name of the province where the pin is ("overseas" outside Korea). If the pin was added from a post or shared as a post, the post and its location (to about 100 m) are stored as well.  
 (5) Notifications: notification settings (on/off by type, preferred category, app language), list of notifications marked as read or removed, device token for push notifications and device type (Android/iOS)  
 (6) Inquiries (if sent from the app): inquiry content, reply email address, app version, photos attached by the user (optional, up to 3 — stored with location and other shooting data removed), operator reply  
 (7) Saving shooting plans to the account (only if a premium member turns it on in the settings): plan names and dates, pin locations, names, notes and dates, visit records (visit date, note, sunrise time and weather summary of that day), visit photos (stored after deleting embedded data such as GPS) and their shooting information, an identifier of the device that saved last  
@@ -53,7 +54,7 @@ C. Information not collected
 
 (1) The current location of the user is used only on the device, to open the map at the current location and show it on the map. It is not sent to or stored on the server.  
 (2) The shooting location of a post is the coordinate chosen by the user by tapping the map, and it becomes visible to other users when the post is published.  
-(3) Pin locations, names, notes, visit records and visit photos in "My shooting plans" are stored only on the user device by default and are not stored on the server. To get the weather and tides, only the coordinates of the pin are sent to the weather service, without account information (see "9. Information sent to external services while using the Service"). Only when the user chooses to share a pin as a post are the location and photos of that pin uploaded as a post. If a premium member turns on "Save to account" in the settings, the whole shooting plan (including pin locations) is also stored on the server so that only that member can see it.  
+(3) Pin locations, names, notes, visit records and visit photos in "My shooting plans" are stored only on the user device by default and are not stored on the server. To get the weather and tides, only the coordinates of the pin are sent to the weather service, without account information (see "9. Information sent to external services while using the Service"). Only when the user chooses to share a pin as a post are the location and photos of that pin uploaded as a post. If a premium member turns on "Save to account" in the settings, the whole shooting plan (including pin locations) is also stored on the server so that only that member can see it. If the user turns on "Help improve the scores" when rating the score, the answer, the weather values, the date and the province name are stored on the server; the coordinates, name and note of the pin are not sent. If the pin was added from a post or shared as a post, the record is linked to the post, not to the pin location, and other users only see the totals of that post, without who recorded it or when.  
 (4) When the user asks for directions, the destination coordinates and name are passed to the map app chosen by the user (Naver Map, KakaoMap, Google Maps).  
 
 ## 4. Retention period
@@ -61,6 +62,7 @@ C. Information not collected
 (1) The Company processes and keeps personal information within the retention period set by law or announced when the information was collected.  
 (2) The retention periods are as follows.  
  · Member information, profile, posts, interaction records, notification settings: until the account is deleted. However, the Company may delete the account of a member who has not logged in for one year or more and has no paid subscription; in that case the posts and photos of that account are deleted as well.  
+ · Score correction records: until the user turns the sharing off or deletes the answer. When the account is deleted, the link to the account is removed so that it is no longer known whose record it is, and the record continues to be used to correct the shooting condition scores. The records remain even if the post or the pin is deleted.  
  · Report records: until the account is deleted or the reported post is deleted  
  · Notices about hidden or deleted posts: 90 days from the action or until the account is deleted  
  · Inquiries sent from the app (including attached photos): one year from receipt or until the account is deleted  
@@ -78,7 +80,7 @@ C. Information not collected
 ## 5. Destruction of personal information
 
 (1) The Company destroys personal information without delay when it is no longer needed, such as when the retention period ends or the purpose has been achieved.  
-(2) When an account is deleted, the user photos (including the profile photo), posts, shooting plans and visit photos saved to the account, the login account, and the follows, likes, bookmarks, blocks, reports, inquiries, notification settings, device tokens and subscription information linked to it are deleted immediately (the hashed values for preventing duplicate launch promotion grants are kept for the period in section 4). When a post is deleted, its photos and the small list photos are deleted as well.  
+(2) When an account is deleted, the user photos (including the profile photo), posts, shooting plans and visit photos saved to the account, the login account, and the follows, likes, bookmarks, blocks, reports, inquiries, notification settings, device tokens and subscription information linked to it are deleted immediately (the hashed values for preventing duplicate launch promotion grants are kept for the period in section 4, and only the link to the account is removed from score correction records). When a post is deleted, its photos and the small list photos are deleted as well.  
 (3) Method: information stored as electronic files is deleted so that it cannot be restored. No personal information is processed on paper.  
 (4) Information stored on the device (shooting plans, visit photos, app settings) is removed from the device when the app is deleted (server copies saved to the account follow the retention periods above).  
 (5) No personal information is kept under other laws.  
@@ -143,7 +145,7 @@ The Company takes the following measures to keep personal information safe.
  · Access control: row-level access control in the database (only the user can change or delete their own information), minimum administrative privileges  
  · Encryption: encryption of all communication (HTTPS), one-way encrypted storage of passwords  
  · Secret key management: secret keys for external services are kept only on the server, not in the app  
- · Minimum collection: embedded data such as GPS is deleted from saved photos, the current location of the user is not stored on the server, and shooting plans are stored, visible only to the user, only if the user turns on "Save to account"  
+ · Minimum collection: embedded data such as GPS is deleted from saved photos, the current location of the user is not stored on the server, and shooting plans are stored, visible only to the user, only if the user turns on "Save to account", and only the totals per post of score correction records are public  
 
 ## 12. Children
 
@@ -154,7 +156,7 @@ The Service is not intended for children under 14 and does not collect personal 
 (1) Data subjects may at any time request access to, correction, deletion or suspension of processing of their personal information, or withdraw consent.  
 (2) What you can do directly in the app  
  · Access and correction: My profile (Edit profile), Post > More > Edit post, Settings > Notifications  
- · Deletion: Post > More > Delete post, Settings > Account > Delete account  
+ · Deletion: Post > More > Delete post, pin details > My hit record (turn off or delete score correction records), Settings > Account > Delete account  
  · Suspension and withdrawal of consent: Settings > Notifications (turn off), Settings > Send usage statistics, Settings > App permissions (location, notifications)  
 (3) Other requests can be sent to the email of "14. Privacy officer", and the Company will reply within 10 days of receiving the request. You may also make a request through a legal representative or an authorised person, who must submit a power of attorney.  
 (4) The Company checks whether the person making the request is the data subject or a legitimate representative.  
@@ -185,7 +187,7 @@ This section applies additionally to users in the European Union (EU), the Europ
 (1) Controller: Baek Jongsung Studio, Owner BAEK JONGSUNG, 3F 301, 1119 Hanbat-daero, Daedeok-gu, Daejeon, 34394, Republic of Korea, contact viewpin.support@gmail.com  
 
 (2) Legal bases for processing (Article 6(1) GDPR)  
- · Performance of a contract (point b): sign-up and login, profile, publishing posts, follows, likes and bookmarks, in-app notifications, replies to inquiries, saving shooting plans to the account, granting the launch promotion, providing the premium subscription (verifying payments, managing subscription status)  
+ · Performance of a contract (point b): sign-up and login, profile, publishing posts, follows, likes and bookmarks, in-app notifications, replies to inquiries, saving shooting plans to the account, score correction records turned on by the user, granting the launch promotion, providing the premium subscription (verifying payments, managing subscription status)  
  · Consent (point a): push notifications (you choose the types and allow notifications on the device), location permission (used only on the device), and usage statistics for improving the Service (Firebase Analytics, feature usage counts). You are asked about each one by one when first setting up the app, and only what you agree to is turned on. You can withdraw consent at any time in the app settings or the phone settings; this does not affect processing before the withdrawal.  
  · Legitimate interests (point f): security and prevention of misuse of the Service (server access records, hashed values for preventing duplicate launch promotion grants), and enforcing the operating policy such as handling reports, hiding posts and restricting accounts. You may object to this processing.  
  · Legal obligation (point c): for example, cooperating with investigations under applicable law  
@@ -209,6 +211,6 @@ What you can do directly in the app is listed in "13. Rights of data subjects an
 
 ## 17. Changes to this privacy policy
 
-(1) This privacy policy applies from December 27, 2026.  
+(1) This privacy policy applies from December 31, 2026.  
 (2) If it changes, the changes and the effective date will be announced in the app, and previous versions can be checked in this section.  
-(3) Change history: December 27, 2026 — stated that the coordinates of shooting plan pins are sent as they are, no longer rounded to about 10 km, when getting the weather and tides (for forecast accuracy), and that the request passes through the Service server if a direct connection fails (purposes and retention periods did not change). December 21, 2026 — inquiries sent from the app can now include photos (optional, up to 3), added to the information collected (kept as long as the inquiry). December 10, 2026 — added the premium subscription (app store payments): subscription information (transaction ID, product, status, expiry) with its purpose and retention period; added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective December 21, 2026.
+(3) Change history: December 31, 2026 — stated that, when the user turns on "Help improve the scores", score records (answer, score, weather values, type, date, province name, and the post if the pin is linked to one) are stored on the server, with their purpose and retention period. December 27, 2026 — stated that the coordinates of shooting plan pins are sent as they are, no longer rounded to about 10 km, when getting the weather and tides (for forecast accuracy), and that the request passes through the Service server if a direct connection fails (purposes and retention periods did not change). December 21, 2026 — inquiries sent from the app can now include photos (optional, up to 3), added to the information collected (kept as long as the inquiry). December 10, 2026 — added the premium subscription (app store payments): subscription information (transaction ID, product, status, expiry) with its purpose and retention period; added "16. Additional information for users in Europe" (GDPR legal bases, rights, safeguards for international transfers, automated decision-making, children), published this English version, and changed the app to ask for consent to location, notifications and usage statistics one by one at first setup, sending usage statistics only with consent (the personal information processed, purposes and retention periods did not change). December 9, 2026 — added shooting condition alerts (the device fetches forecasts for enabled pins in the background) to the weather item. December 8, 2026 — changed the operator name to "Baek Jongsung Studio" following business registration and added business information (the personal information processed, purposes and retention periods did not change). Previous: version effective December 27, 2026.
